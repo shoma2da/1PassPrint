@@ -45,7 +45,22 @@ const MenuInjector = (() => {
 
     const svgIcon = el.querySelector('svg');
     if (svgIcon) replaceSvgWithPrintIcon(svgIcon);
+    addHoverEffect(el);
     return el;
+  }
+
+  function addHoverEffect(el) {
+    const hoverBg = getComputedStyle(document.documentElement)
+      .getPropertyValue('--knox-background-brand').trim() || '#0570eb';
+    el.style.cursor = 'default';
+    el.addEventListener('mouseenter', () => {
+      el.style.backgroundColor = hoverBg;
+      el.style.color = '#fff';
+    });
+    el.addEventListener('mouseleave', () => {
+      el.style.backgroundColor = '';
+      el.style.color = '';
+    });
   }
 
   function closePopoverNaturally() {

@@ -78,6 +78,21 @@ describe('MenuInjector', () => {
       expect(MenuInjector.inject(menu)).toBe(false);
     });
 
+    it('applies hover background on mouseenter and removes on mouseleave', () => {
+      const menu = createMenu();
+      document.body.appendChild(menu);
+      MenuInjector.inject(menu);
+
+      const printItem = menu.querySelector(`#${MenuInjector.MENU_ITEM_ID}`);
+      printItem.dispatchEvent(new MouseEvent('mouseenter', { bubbles: true }));
+      expect(printItem.style.backgroundColor).not.toBe('');
+      expect(printItem.style.color).toBe('rgb(255, 255, 255)');
+
+      printItem.dispatchEvent(new MouseEvent('mouseleave', { bubbles: true }));
+      expect(printItem.style.backgroundColor).toBe('');
+      expect(printItem.style.color).toBe('');
+    });
+
     it('inserts after the last existing menu item', () => {
       const menu = createMenu(2);
       document.body.appendChild(menu);
