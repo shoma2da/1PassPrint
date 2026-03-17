@@ -24,7 +24,20 @@ const I18n = (() => {
     },
   };
 
+  // Japanese UI indicators in 1Password (aria-labels, button text)
+  const JA_INDICATORS = ['その他のオプション', 'アイテム詳細', 'お気に入り'];
+
   function detectLang() {
+    // First check if 1Password UI contains Japanese text
+    const btn = document.querySelector('[data-testid="item-overflow-menu"]');
+    if (btn) {
+      const label = btn.getAttribute('aria-label') || '';
+      if (/[\u3000-\u9fff]/.test(label)) return 'ja';
+    }
+    for (const text of JA_INDICATORS) {
+      if (document.querySelector(`[aria-label*="${text}"]`)) return 'ja';
+    }
+    // Fallback to document/browser lang
     const lang = document.documentElement.lang || navigator.language || 'en';
     return lang.startsWith('ja') ? 'ja' : 'en';
   }
