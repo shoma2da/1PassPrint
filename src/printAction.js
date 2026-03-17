@@ -1,9 +1,11 @@
 /**
  * Performs the actual print operation.
- * Marks the detail panel so print.css can isolate it.
+ * Clones the detail panel into a body-level container so print.css
+ * can cleanly hide everything else and avoid multi-page repetition.
  */
 const PrintAction = (() => {
   const PRINT_ATTR = 'data-onepassprint-target';
+  const HIDDEN_ATTR = 'data-onepassprint-hidden';
 
   function execute() {
     const detail = Selectors.findDetailPanel();
@@ -17,11 +19,22 @@ const PrintAction = (() => {
       return;
     }
 
-    detail.setAttribute(PRINT_ATTR, 'true');
+    // Clone detail content into a body-level container
+    const container = document.createElement('div');
+    container.setAttribute(PRINT_ATTR, 'true');
+    container.innerHTML = detail.innerHTML;
+
+    // Hide all existing body children
+    const bodyChildren = Array.from(document.body.children);
+    bodyChildren.forEach((ch) => ch.setAttribute(HIDDEN_ATTR, ''));
+
+    document.body.appendChild(container);
+
     try {
       window.print();
     } finally {
-      detail.removeAttribute(PRINT_ATTR);
+      container.remove();
+      bodyChildren.forEach((ch) => ch.removeAttribute(HIDDEN_ATTR));
     }
   }
 
@@ -44,7 +57,7 @@ const PrintAction = (() => {
     setTimeout(() => toast.remove(), 5000);
   }
 
-  return { execute, showError, PRINT_ATTR };
+  return { execute, showError, PRINT_ATTR, HIDDEN_ATTR };
 })();
 
 if (typeof module !== 'undefined' && module.exports) {
