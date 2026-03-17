@@ -1,0 +1,25 @@
+## Short description (max 132 characters) — Chrome Web Store "Summary" field
+
+Print a single 1Password item cleanly with one click. Warns if passwords are still hidden.
+
+
+## Detailed description — Chrome Web Store "Description" field
+
+1PassPrint adds a "Print" option to the 1Password web vault overflow menu.
+
+FEATURES
+- Adds a "Print" button to the item overflow menu (⋮)
+- Extracts only the item detail for a clean, single-page printout
+- Warns you if passwords are still concealed before printing
+- Automatically detects Japanese or English UI
+
+HOW TO USE
+1. Open an item on my.1password.com
+2. Click the overflow menu (⋮) in the top-right corner
+3. Click "Print" at the bottom of the menu
+4. Print or save as PDF from the browser print dialog
+
+PRIVACY
+- No user data is collected or transmitted
+- No special permissions required (runs only on 1password.com)
+- Source code is available on GitHub

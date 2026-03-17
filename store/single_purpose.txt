@@ -1,0 +1,7 @@
+## 日本語
+
+1Password Web UIに印刷機能を追加し、表示中のアイテム詳細を1ページで印刷します。
+
+## English
+
+Adds a print function to the 1Password web UI to print the currently displayed item detail on a single page.
