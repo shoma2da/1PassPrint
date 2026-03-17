@@ -8,7 +8,7 @@ const I18n = (() => {
       print: '印刷',
       passwordWarningTitle: 'パスワードが非表示です',
       passwordWarningBody:
-        'パスワードを表示してから印刷してください。',
+        'すべてのパスワードを表示してから印刷してください。',
       ok: 'OK',
       errorDetailNotFound:
         'アイテム詳細が見つかりません。1Passwordの画面を開いてください。',
