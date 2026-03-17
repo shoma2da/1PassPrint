@@ -6,78 +6,88 @@ describe('MenuInjector', () => {
     document.documentElement.removeAttribute('lang');
   });
 
-  function createPopover(itemCount = 3) {
-    const popover = document.createElement('div');
-    popover.setAttribute('data-testid', 'popover');
+  function createMenu(itemCount = 3, role = 'menuitemcheckbox') {
+    const menu = document.createElement('ul');
+    menu.setAttribute('role', 'menu');
     for (let i = 0; i < itemCount; i++) {
-      const item = document.createElement('button');
-      item.setAttribute('role', 'menuitem');
+      const item = document.createElement('li');
+      item.setAttribute('role', role);
       item.textContent = `Item ${i + 1}`;
-      popover.appendChild(item);
+      menu.appendChild(item);
     }
-    return popover;
+    return menu;
   }
 
   describe('inject', () => {
-    it('adds a print menu item to the popover', () => {
+    it('adds a print menu item to the menu', () => {
       document.documentElement.lang = 'en';
-      const popover = createPopover();
-      document.body.appendChild(popover);
+      const menu = createMenu();
+      document.body.appendChild(menu);
 
-      const result = MenuInjector.inject(popover);
+      const result = MenuInjector.inject(menu);
 
       expect(result).toBe(true);
-      const printItem = popover.querySelector(
-        `#${MenuInjector.MENU_ITEM_ID}`
-      );
+      const printItem = menu.querySelector(`#${MenuInjector.MENU_ITEM_ID}`);
       expect(printItem).not.toBeNull();
       expect(printItem.textContent).toBe('Print');
     });
 
     it('uses Japanese label when lang=ja', () => {
       document.documentElement.lang = 'ja';
-      const popover = createPopover();
-      document.body.appendChild(popover);
+      const menu = createMenu();
+      document.body.appendChild(menu);
 
-      MenuInjector.inject(popover);
+      MenuInjector.inject(menu);
 
-      const printItem = popover.querySelector(
-        `#${MenuInjector.MENU_ITEM_ID}`
-      );
+      const printItem = menu.querySelector(`#${MenuInjector.MENU_ITEM_ID}`);
       expect(printItem.textContent).toBe('印刷');
     });
 
-    it('does not inject twice', () => {
-      const popover = createPopover();
-      document.body.appendChild(popover);
+    it('works with menuitem role', () => {
+      const menu = createMenu(3, 'menuitem');
+      document.body.appendChild(menu);
 
-      MenuInjector.inject(popover);
-      const result = MenuInjector.inject(popover);
+      expect(MenuInjector.inject(menu)).toBe(true);
+    });
+
+    it('works with menuitemcheckbox role', () => {
+      const menu = createMenu(3, 'menuitemcheckbox');
+      document.body.appendChild(menu);
+
+      expect(MenuInjector.inject(menu)).toBe(true);
+    });
+
+    it('does not inject twice', () => {
+      const menu = createMenu();
+      document.body.appendChild(menu);
+
+      MenuInjector.inject(menu);
+      const result = MenuInjector.inject(menu);
 
       expect(result).toBe(false);
-      const items = popover.querySelectorAll(
-        `#${MenuInjector.MENU_ITEM_ID}`
-      );
+      const items = menu.querySelectorAll(`#${MenuInjector.MENU_ITEM_ID}`);
       expect(items).toHaveLength(1);
     });
 
-    it('returns false for null popover', () => {
+    it('returns false for null', () => {
       expect(MenuInjector.inject(null)).toBe(false);
     });
 
-    it('returns false for popover with no menu items', () => {
-      const popover = document.createElement('div');
-      expect(MenuInjector.inject(popover)).toBe(false);
+    it('returns false for menu with no items', () => {
+      const menu = document.createElement('ul');
+      expect(MenuInjector.inject(menu)).toBe(false);
     });
 
     it('inserts after the last existing menu item', () => {
-      const popover = createPopover(2);
-      document.body.appendChild(popover);
+      const menu = createMenu(2);
+      document.body.appendChild(menu);
 
-      MenuInjector.inject(popover);
+      MenuInjector.inject(menu);
 
-      const children = popover.querySelectorAll('[role="menuitem"]');
-      const last = children[children.length - 1];
+      const allItems = menu.querySelectorAll(
+        '[role="menuitemcheckbox"],[role="menuitem"]'
+      );
+      const last = allItems[allItems.length - 1];
       expect(last.id).toBe(MenuInjector.MENU_ITEM_ID);
     });
   });

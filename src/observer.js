@@ -1,5 +1,5 @@
 /**
- * MutationObserver that watches for the overflow menu popover appearing.
+ * MutationObserver that watches for the overflow menu appearing.
  * When detected, injects the Print menu item.
  */
 const Observer = (() => {
@@ -28,17 +28,13 @@ const Observer = (() => {
   }
 
   function checkAndInject(node) {
-    const popover = node.matches(Selectors.OVERFLOW_MENU_POPOVER)
+    // Check if the added node IS a menu or CONTAINS a menu
+    const menu = node.matches(Selectors.OVERFLOW_MENU_SELECTOR)
       ? node
-      : node.querySelector(Selectors.OVERFLOW_MENU_POPOVER);
+      : node.querySelector(Selectors.OVERFLOW_MENU_SELECTOR);
 
-    if (popover) {
-      MenuInjector.inject(popover);
-      return;
-    }
-
-    if (node.querySelector('[role="menuitem"]') && isOverflowMenu(node)) {
-      MenuInjector.inject(node);
+    if (menu && isOverflowMenu()) {
+      MenuInjector.inject(menu);
     }
   }
 

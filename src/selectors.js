@@ -1,6 +1,6 @@
 /**
  * DOM selectors for 1Password web UI.
- * Uses data-testid and aria-label to avoid dependency on CSS class names.
+ * Uses data-testid, aria-label, and role to avoid dependency on CSS class names.
  */
 const Selectors = (() => {
   const DETAIL_PANEL = [
@@ -11,13 +11,12 @@ const Selectors = (() => {
 
   const OVERFLOW_MENU_BUTTON = '[data-testid="item-overflow-menu"]';
 
-  const OVERFLOW_MENU_POPOVER = '[data-testid="popover"]';
+  const OVERFLOW_MENU_SELECTOR = '[role="menu"]';
 
-  const PASSWORD_CONCEAL_INDICATORS = [
-    'button[aria-label*="パスワードを表示"]',
-    'button[aria-label*="Reveal password"]',
-    'button[aria-label*="reveal"]',
-  ];
+  const MENU_ITEM_ROLES = '[role="menuitem"],[role="menuitemcheckbox"]';
+
+  // Bullet character used by 1Password to mask passwords
+  const CONCEAL_CHAR = '\u2022'; // •
 
   function findDetailPanel() {
     for (const sel of DETAIL_PANEL) {
@@ -31,21 +30,34 @@ const Selectors = (() => {
     return document.querySelector(OVERFLOW_MENU_BUTTON);
   }
 
-  function findOverflowMenuPopover() {
-    return document.querySelector(OVERFLOW_MENU_POPOVER);
+  function findOverflowMenu(root = document) {
+    return root.querySelector(OVERFLOW_MENU_SELECTOR);
   }
 
-  function findConcealedPasswords(root = document) {
-    const combined = PASSWORD_CONCEAL_INDICATORS.join(',');
-    return Array.from(root.querySelectorAll(combined));
+  function findMenuItems(menu) {
+    return menu ? Array.from(menu.querySelectorAll(MENU_ITEM_ROLES)) : [];
+  }
+
+  function hasConcealedPasswords(root = document) {
+    const labels = root.querySelectorAll('*');
+    for (const el of labels) {
+      if (el.children.length > 0) continue;
+      const text = el.textContent?.trim();
+      if (!text) continue;
+      if (/^\u2022{3,}$/.test(text)) return true;
+    }
+    return false;
   }
 
   return {
-    OVERFLOW_MENU_POPOVER,
+    OVERFLOW_MENU_SELECTOR,
+    MENU_ITEM_ROLES,
+    CONCEAL_CHAR,
     findDetailPanel,
     findOverflowMenuButton,
-    findOverflowMenuPopover,
-    findConcealedPasswords,
+    findOverflowMenu,
+    findMenuItems,
+    hasConcealedPasswords,
   };
 })();
 

@@ -13,22 +13,22 @@ describe('PasswordCheck', () => {
 
     it('returns false when concealed passwords exist', () => {
       document.body.innerHTML =
-        '<button aria-label="パスワードを表示">show</button>';
+        '<div><span>\u2022\u2022\u2022\u2022\u2022</span></div>';
       expect(PasswordCheck.allRevealed()).toBe(false);
     });
 
     it('returns true when passwords are revealed', () => {
       document.body.innerHTML =
-        '<button aria-label="パスワードを隠す">hide</button>';
+        '<div><span>actualPassword123</span></div>';
       expect(PasswordCheck.allRevealed()).toBe(true);
     });
 
     it('scopes check to provided root element', () => {
       document.body.innerHTML = `
         <div id="panel">
-          <button aria-label="Reveal password">show</button>
+          <span>\u2022\u2022\u2022\u2022\u2022\u2022</span>
         </div>
-        <div id="other">safe</div>`;
+        <div id="other"><span>safe</span></div>`;
       const panel = document.getElementById('panel');
       const other = document.getElementById('other');
       expect(PasswordCheck.allRevealed(panel)).toBe(false);

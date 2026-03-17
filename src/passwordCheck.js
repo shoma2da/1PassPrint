@@ -4,8 +4,7 @@
  */
 const PasswordCheck = (() => {
   function allRevealed(root = document) {
-    const hidden = Selectors.findConcealedPasswords(root);
-    return hidden.length === 0;
+    return !Selectors.hasConcealedPasswords(root);
   }
 
   function showWarning() {

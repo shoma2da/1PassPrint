@@ -5,11 +5,11 @@ const MenuInjector = (() => {
   const MENU_ITEM_ID = 'onepassprint-menu-item';
   const SVG_NS = 'http://www.w3.org/2000/svg';
 
-  function inject(popover) {
-    if (!popover) return false;
-    if (popover.querySelector(`#${MENU_ITEM_ID}`)) return false;
+  function inject(menu) {
+    if (!menu) return false;
+    if (menu.querySelector(`#${MENU_ITEM_ID}`)) return false;
 
-    const existingItems = popover.querySelectorAll('[role="menuitem"]');
+    const existingItems = Selectors.findMenuItems(menu);
     if (existingItems.length === 0) return false;
 
     const reference = existingItems[existingItems.length - 1];

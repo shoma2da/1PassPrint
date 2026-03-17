@@ -36,7 +36,7 @@ describe('PrintAction', () => {
     it('shows warning when passwords are concealed', () => {
       document.body.innerHTML = `
         <div data-testid="item-details-body">
-          <button aria-label="パスワードを表示">show</button>
+          <span>\u2022\u2022\u2022\u2022\u2022\u2022</span>
         </div>`;
       const printSpy = jest.spyOn(window, 'print').mockImplementation(() => {});
 
