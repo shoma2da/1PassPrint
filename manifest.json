@@ -1,0 +1,32 @@
+{
+  "manifest_version": 3,
+  "name": "1PassPrint",
+  "version": "1.0.0",
+  "description": "Print a single 1Password item cleanly",
+  "permissions": [],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://*.1password.com/*"
+      ],
+      "js": [
+        "src/selectors.js",
+        "src/i18n.js",
+        "src/passwordCheck.js",
+        "src/printAction.js",
+        "src/menuInjector.js",
+        "src/observer.js",
+        "src/main.js"
+      ],
+      "css": [
+        "src/print.css"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}
