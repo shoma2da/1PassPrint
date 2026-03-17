@@ -78,19 +78,28 @@ describe('MenuInjector', () => {
       expect(MenuInjector.inject(menu)).toBe(false);
     });
 
-    it('applies hover background on mouseenter and removes on mouseleave', () => {
+    it('applies hover styles to element and all children on mouseenter', () => {
       const menu = createMenu();
+      // Add a child span inside the last item before injecting
+      const last = menu.querySelectorAll('li')[2];
+      const span = document.createElement('span');
+      span.textContent = last.textContent;
+      last.textContent = '';
+      last.appendChild(span);
       document.body.appendChild(menu);
       MenuInjector.inject(menu);
 
       const printItem = menu.querySelector(`#${MenuInjector.MENU_ITEM_ID}`);
+      const childSpan = printItem.querySelector('span');
       printItem.dispatchEvent(new MouseEvent('mouseenter', { bubbles: true }));
       expect(printItem.style.backgroundColor).not.toBe('');
       expect(printItem.style.color).toBe('rgb(255, 255, 255)');
+      expect(childSpan.style.color).toBe('rgb(255, 255, 255)');
 
       printItem.dispatchEvent(new MouseEvent('mouseleave', { bubbles: true }));
       expect(printItem.style.backgroundColor).toBe('');
       expect(printItem.style.color).toBe('');
+      expect(childSpan.style.color).toBe('');
     });
 
     it('inserts after the last existing menu item', () => {

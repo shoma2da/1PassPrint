@@ -53,13 +53,14 @@ const MenuInjector = (() => {
     const hoverBg = getComputedStyle(document.documentElement)
       .getPropertyValue('--knox-background-brand').trim() || '#0570eb';
     el.style.cursor = 'default';
+    const targets = [el, ...el.querySelectorAll('*')];
     el.addEventListener('mouseenter', () => {
       el.style.backgroundColor = hoverBg;
-      el.style.color = '#fff';
+      targets.forEach((t) => { t.style.color = '#fff'; });
     });
     el.addEventListener('mouseleave', () => {
       el.style.backgroundColor = '';
-      el.style.color = '';
+      targets.forEach((t) => { t.style.color = ''; });
     });
   }
 
